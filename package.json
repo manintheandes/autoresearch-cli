@@ -1,0 +1,26 @@
+{
+  "name": "autoresearch-cli",
+  "version": "0.1.0",
+  "description": "Cross-harness CLI for the autoresearch experiment loop. Shares state format with Pi's autoresearch extension.",
+  "type": "module",
+  "bin": {
+    "autoresearch": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "node --test --experimental-strip-types test/*.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
