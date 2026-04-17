@@ -62,19 +62,32 @@ function parseArgs(argv: string[]): ParsedArgs {
   return { positional, options, repeated };
 }
 
-function parseKeyValuePairs(pairs: string[]): Record<string, unknown> {
+/**
+ * Parse an array of key=value tokens into an object.
+ *
+ * Each token may be a single `k=v` pair or a comma-separated list of pairs
+ * like `"k1=v1,k2=v2,k3=v3"`. Comma-splitting is only applied when every
+ * resulting piece contains `=`; otherwise the token is treated as one pair
+ * (so a value that legitimately contains commas still works via a single
+ * `--metrics` or `--asi` flag).
+ */
+function parseKeyValuePairs(tokens: string[]): Record<string, unknown> {
   const out: Record<string, unknown> = {};
-  for (const p of pairs) {
-    const eq = p.indexOf("=");
-    if (eq < 0) continue;
-    const k = p.slice(0, eq);
-    const v = p.slice(eq + 1);
-    // Try number first, fall back to string
-    const n = Number(v);
-    if (v !== "" && Number.isFinite(n)) {
-      out[k] = n;
-    } else {
-      out[k] = v;
+  for (const token of tokens) {
+    const pieces = token.split(",");
+    const allHaveEquals = pieces.every((p) => p.includes("="));
+    const items = allHaveEquals ? pieces : [token];
+    for (const item of items) {
+      const eq = item.indexOf("=");
+      if (eq < 0) continue;
+      const k = item.slice(0, eq);
+      const v = item.slice(eq + 1);
+      const n = Number(v);
+      if (v !== "" && Number.isFinite(n)) {
+        out[k] = n;
+      } else {
+        out[k] = v;
+      }
     }
   }
   return out;

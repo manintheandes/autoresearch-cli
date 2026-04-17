@@ -32,6 +32,23 @@ autoresearch log --action keep --metric 12345 --description "baseline" \
 # Loop: try a change, run, log (keep if better, discard if worse)
 ```
 
+### Passing multiple metrics or ASI pairs
+
+Either repeat the flag or pass a comma-separated list:
+
+```bash
+# Repeated flags (unambiguous, no quoting needed)
+autoresearch log ... --metrics mem_kb=512 --metrics cpu_pct=40 \
+  --asi hypothesis="tried X" --asi rollback_reason="slower"
+
+# Comma-separated list (shorter, but quote if values contain spaces)
+autoresearch log ... --metrics "mem_kb=512,cpu_pct=40" \
+  --asi "hypothesis=tried X,rollback_reason=slower"
+```
+
+If any value legitimately contains a comma, use the repeated-flag form for
+that pair.
+
 See `~/.claude/skills/autoresearch/SKILL.md` for the full loop methodology.
 
 ## What this is (and is not)
